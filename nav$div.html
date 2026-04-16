@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            text-decoration:none;
+            font-family: verdana;
+        }
+        .navbar {
+            padding: 15px  20px;
+            box-shadow: 0  .5rem 1rem   rgba(0,0,0,.2);
+        }
+        .navdiv{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        ul li{
+            display: inline-block;
+        }
+
+        .logo a{
+            color: black;
+            font-size: 27px;
+            font-weight: 600;
+
+        }
+        span{
+            color:blue ;
+        }
+        li a{
+            color: black;
+            font-size: 19px;
+            margin-left: 15px ;
+        }
+        li a:hover{
+            color: blue;
+            border-bottom:5px blue solid;
+        }
+        .heading{
+            width: 100;
+            padding: 12px;
+            font-size: 2.5rem;
+            background: rgba(255, 51, 153, 0.01);
+            text-align: center;
+        }
+        servicespg{
+            width: 80%;
+            color: white;
+            align-items: center;
+            justify-content: center;
+        }
+        .container{
+            padding: 0 8%;
+            width: 100%;
+        }
+        .row{
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+            grid-gap: 30;
+        }
+        .services{
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid red;
+            text-align:center ;
+            padding: 25px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0  .5rem  1rem rgba(0, 0, 0, .2)
+
+        }
+        .services:hover{
+            transform: scale(1.1);
+            background: rgba(190, 23, 110, .01);
+        }
+
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo">
+                <a href="#">Website <span> suit</span></a>
+            </div>
+            <ul>
+                <li><a href="#"> Home</a></li>
+                  <li><a href="#"> About</a></li>
+                    <li><a href="#"> Service</a></li>
+                      <li><a href="#"> Contact</a></li>
+                      <section id="servicespg">
+                        <div class="container">
+                            <h1 class="heading">our<span>service </span></h1>
+                            <div class="row">
+                                <div class="service">
+                                    <img src="Top downloaded Icon fonts - Flaticon.mhtml" alt="x">
+                                    <h1>service title </h1>
+                                    <p>lorem ipsum d</p>
+                                </div>
+                                 <div class="service">
+                                    <img src="Top downloaded Icon fonts - Flaticon.mhtml" alt="x">
+                                    <h1>service title </h1>
+                                    <p>lorem ipsum d</p>
+                                </div>
+                                 <div class="service">
+                                    <img src="Top downloaded Icon fonts - Flaticon.mhtml" alt="x">
+                                    <h1>service title </h1>
+                                    <p>lorem ipsum d</p>
+                                </div>
+                                 <div class="service">
+                                    <img src="Top downloaded Icon fonts - Flaticon.mhtml" alt="x">
+                                    <h1>service title </h1>
+                                    <p>lorem ipsum d</p>
+                                </div>
+                                 <div class="service">
+                                    <img src="Top downloaded Icon fonts - Flaticon.mhtml" alt="x">
+                                    <h1>service title </h1>
+                                    <p>lorem ipsum d</p>
+                                </div>
+                                 <div class="service">
+                                    <img src="Top downloaded Icon fonts - Flaticon.mhtml" alt="x">
+                                    <h1>service title </h1>
+                                    <p>lorem ipsum d</p>
+                                </div>
+                                 <div class="service">
+                                    <img src="Top downloaded Icon fonts - Flaticon.mhtml" alt="x">
+                                    <h1>service title </h1>
+                                    <p>lorem ipsum d</p>
+                                </div>
+                                 <div class="service">
+                                    <img src="Top downloaded Icon fonts - Flaticon.mhtml" alt="x">
+                                    <h1>service title </h1>
+                                    <p>lorem ipsum d</p>
+                                </div>
+                            </div>
+
+
+                        </div>
+                      </section>
+            </ul>
+        </div>
+    </nav>
+</body>
+</html>

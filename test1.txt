@@ -1,0 +1,7 @@
+jstring ext = Path.GetExtension(saveFileDialog.FileName).ToLower();
+
+if (ext == ".txt")
+    MainRichTextBox.SaveFile(saveFileDialog.FileName, RichTextBoxStreamType.PlainText);
+
+else if (ext == ".rtf")
+    MainRichTextBox.SaveFile(saveFileDialog.FileName, RichTextBoxStreamType.RichText);

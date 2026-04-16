@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Elite Suits | Rent & Buy</title>
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background:#000;
+    color:#fff;
+    line-height:1.6;
+}
+nav {
+    background:#111;
+    padding:20px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:2px solid #ff7b00;
+}
+nav ul {
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    flex-wrap:wrap;
+}
+nav li {
+    margin:0 20px;
+}
+nav a {
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1.1rem;
+    padding:10px 20px;
+    border-radius:30px;
+    transition:all 0.3s;
+    cursor:pointer;
+}
+nav a:hover {
+    background:#ff7b00;
+    color:#000;
+}
+.page {
+    display:none;
+    padding:50px 20px;
+    max-width:1200px;
+    margin:0 auto;
+}
+.active {
+    display:block;
+}
+h1 {
+    font-size:3rem;
+    margin-bottom:30px;
+    color:#ff7b00;
+    text-align:center;
+    text-shadow:0 0 10px rgba(255,123,0,0.3);
+}
+h2 {
+    font-size:2.5rem;
+    margin-bottom:25px;
+    color:#ff7b00;
+    text-align:center;
+}
+.btn {
+    padding:15px 40px;
+    background:linear-gradient(45deg,#ff7b00,#ff5500);
+    color:#000;
+    border:none;
+    margin:15px;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:50px;
+    font-size:1.1rem;
+    transition:all 0.3s;
+    display:inline-block;
+    text-decoration:none;
+}
+.btn:hover {
+    background:linear-gradient(45deg,#00ff88,#00ccff);
+    color:#000;
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+.suits {
+    display:none;
+    margin-top:40px;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    padding:20px;
+}
+.suit {
+    background:#222;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:all 0.3s;
+    border:1px solid #333;
+}
+.suit:hover {
+    transform:translateY(-10px);
+    border-color:#ff7b00;
+    box-shadow:0 15px 30px rgba(255,123,0,0.2);
+}
+.suit img {
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:20px;
+    border:2px solid #444;
+}
+.home-img {
+    width:600px;
+    max-width:90%;
+    height:auto;
+    border-radius:20px;
+    margin:40px auto;
+    display:block;
+    border:3px solid #ff7b00;
+    box-shadow:0 0 30px rgba(255,123,0,0.5);
+    animation:float 3s ease-in-out infinite;
+}
+@keyframes float {
+    0%, 100% { transform:translateY(0px); }
+    50% { transform:translateY(-20px); }
+}
+#home {
+    text-align:center;
+    padding-top:80px;
+}
+.home-btns {
+    margin:50px 0;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+.about-content {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    margin-top:40px;
+}
+.about-card {
+    background:#222;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    border:1px solid #333;
+}
+.about-card img {
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+.contact-box {
+    background:#222;
+    padding:40px;
+    border-radius:15px;
+    max-width:600px;
+    margin:40px auto;
+    border:1px solid #333;
+}
+input, textarea {
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    background:#111;
+    border:1px solid #444;
+    border-radius:10px;
+    color:#fff;
+    font-size:1rem;
+}
+input:focus, textarea:focus {
+    outline:none;
+    border-color:#ff7b00;
+}
+.contact-buttons {
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+.contact-btn {
+    padding:15px 30px;
+    background:#111;
+    color:#fff;
+    border-radius:50px;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:all 0.3s;
+    border:1px solid #444;
+}
+.contact-btn:hover {
+    background:#ff7b00;
+    color:#000;
+    transform:translateY(-5px);
+}
+.social-icons {
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:40px;
+    font-size:2rem;
+}
+.social-icons a {
+    color:#ff7b00;
+    transition:all 0.3s;
+}
+.social-icons a:hover {
+    color:#00ff88;
+    transform:scale(1.2);
+}
+.category-btns {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:30px 0;
+}
+.category-btn {
+    padding:12px 30px;
+    background:#222;
+    color:#fff;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:all 0.3s;
+    border:1px solid #444;
+}
+.category-btn:hover, .category-btn.active {
+    background:#ff7b00;
+    color:#000;
+    transform:translateY(-3px);
+}
+.price {
+    color:#ff7b00;
+    font-size:1.3rem;
+    font-weight:bold;
+    margin:15px 0;
+}
+footer {
+    text-align:center;
+    padding:40px 20px;
+    background:#111;
+    margin-top:60px;
+    border-top:2px solid #ff7b00;
+}
+@media (max-width:768px) {
+    nav ul {
+        flex-direction:column;
+        align-items:center;
+    }
+    nav li {
+        margin:10px 0;
+    }
+    h1 {
+        font-size:2.2rem;
+    }
+    h2 {
+        font-size:2rem;
+    }
+    .home-img {
+        width:90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a onclick="showPage('home')">Home</a></li>
+<li><a onclick="showPage('about')">About</a></li>
+<li><a onclick="showPage('rental')">Rental</a></li>
+<li><a onclick="showPage('sales')">Sales</a></li>
+<li><a onclick="showPage('contact')">Contact</a></li>
+</ul>
+</nav>
+
+<div id="home" class="page active">
+    <h1>Welcome to Elite Suits</h1>
+    <p style="text-align:center; max-width:800px; margin:0 auto 30px; font-size:1.2rem; color:#ccc;">Premium suits for every occasion. Rent or buy the perfect suit for weddings, business meetings, and special events.</p>
+    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Premium Suit" class="home-img">
+    <div class="home-btns">
+        <button class="btn" onclick="showPage('sales')">View Sales Suits</button>
+        <button class="btn" onclick="showPage('rental')">View Rental Suits</button>
+    </div>
+</div>
+
+<div id="about" class="page">
+    <h2>About Us</h2>
+    <div class="about-content">
+        <div class="about-card">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Our Store">
+            <h3>Our Story</h3>
+            <p>Established in 2010, Elite Suits has been providing premium quality suits for over a decade. We specialize in both rental and sales, catering to all your formal wear needs.</p>
+        </div>
+        <div class="about-card">
+            <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Quality">
+            <h3>Premium Quality</h3>
+            <p>We source the finest fabrics from Italy and England, ensuring each suit is crafted with precision and attention to detail. Our tailors provide perfect fits for every client.</p>
+        </div>
+        <div class="about-card">
+            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Service">
+            <h3>Exceptional Service</h3>
+            <p>Our experienced consultants help you choose the perfect suit for any occasion. We offer personal fittings, style advice, and alteration services to ensure complete satisfaction.</p>
+        </div>
+    </div>
+</div>
+
+<div id="rental" class="page">
+    <h2>Rental Suits</h2>
+    <p style="text-align:center; color:#ccc; margin-bottom:30px;">Perfect for special occasions. Rent premium suits for weddings, galas, and important events.</p>
+    
+    <div class="category-btns">
+        <button class="category-btn active" onclick="showSuits('rw')">Wedding</button>
+        <button class="category-btn" onclick="showSuits('rb')">Business</button>
+        <button class="category-btn" onclick="showSuits('rc')">Casual</button>
+    </div>
+
+    <div id="rw" class="suits" style="display:grid;">
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1592878940526-0211b5d7225d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Classic Black Tuxedo</h3>
+            <p>Perfect for black-tie weddings and formal events</p>
+            <div class="price">$89 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Navy Wedding Suit</h3>
+            <p>Modern navy suit for contemporary weddings</p>
+            <div class="price">$99 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Three-Piece Suit</h3>
+            <p>Elegant three-piece suit with vest included</p>
+            <div class="price">$119 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+    </div>
+
+    <div id="rb" class="suits">
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Business Professional</h3>
+            <p>Classic business suit for meetings and conferences</p>
+            <div class="price">$75 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1531310197839-ccf54634509e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Executive Grey</h3>
+            <p>Sharp grey suit for boardroom presentations</p>
+            <div class="price">$85 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Charcoal Business</h3>
+            <p>Dark charcoal suit for important business meetings</p>
+            <div class="price">$82 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+    </div>
+
+    <div id="rc" class="suits">
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1579101408170-28c7d70c6b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Linen Summer</h3>
+            <p>Lightweight linen suit for casual summer events</p>
+            <div class="price">$65 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1589310243389-96a5483213a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Casual Blazer</h3>
+            <p>Casual blazer and trousers for weekend events</p>
+            <div class="price">$59 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1578670812009-3e22fda1d3a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Weekend Casual</h3>
+            <p>Comfortable casual suit for social gatherings</p>
+            <div class="price">$55 / week</div>
+            <button class="btn" style="width:100%;">Rent Now</button>
+        </div>
+    </div>
+</div>
+
+<div id="sales" class="page">
+    <h2>Sales Suits</h2>
+    <p style="text-align:center; color:#ccc; margin-bottom:30px;">Own a piece of elegance. Browse our collection of premium suits available for purchase.</p>
+    
+    <div class="category-btns">
+        <button class="category-btn active" onclick="showSuits('sw')">Wedding</button>
+        <button class="category-btn" onclick="showSuits('sb')">Business</button>
+        <button class="category-btn" onclick="showSuits('sc')">Casual</button>
+    </div>
+
+    <div id="sw" class="suits" style="display:grid;">
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1592887714077-1c2ca9cdcf48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Italian Wool Wedding</h3>
+            <p>Handcrafted Italian wool suit for your special day</p>
+            <div class="price">$599</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1520975867596-8ce9c0b05f14?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Custom Fit Tuxedo</h3>
+            <p>Custom tailored tuxedo for formal weddings</p>
+            <div class="price">$699</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1505022610485-0249ba5b3675?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Designer Wedding</h3>
+            <p>Designer suit with silk lining and premium details</p>
+            <div class="price">$799</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+    </div>
+
+    <div id="sb" class="suits">
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Executive Business</h3>
+            <p>Premium business suit for corporate professionals</p>
+            <div class="price">$499</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1589330694651-2ff8c4f8a81f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Boardroom Collection</h3>
+            <p>Sharp suit for executives and board meetings</p>
+            <div class="price">$549</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Professional Fit</h3>
+            <p>Classic cut suit for daily business wear</p>
+            <div class="price">$429</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+    </div>
+
+    <div id="sc" class="suits">
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Casual Weekend</h3>
+            <p>Comfortable casual suit for social events</p>
+            <div class="price">$349</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1572804013427-4d7ca7268217?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Modern Casual</h3>
+            <p>Contemporary casual suit with modern cut</p>
+            <div class="price">$399</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+        <div class="suit">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <h3>Smart Casual</h3>
+            <p>Versatile suit that transitions from day to evening</p>
+            <div class="price">$379</div>
+            <button class="btn" style="width:100%;">Buy Now</button>
+        </div>
+    </div>
+</div>
+
+<div id="contact" class="page">
+    <h2>Contact Us</h2>
+    <p style="text-align:center; color:#ccc; margin-bottom:40px;">Get in touch for inquiries, fittings, or style consultations</p>
+    
+    <div class="contact-box">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <input type="tel" placeholder="Phone Number">
+        <textarea placeholder="Your Message" rows="5"></textarea>
+        <button class="btn" style="width:100%; margin-top:20px;" onclick="alert('Message sent! We will contact you soon.')">Send Message</button>
+    </div>
+    
+    <div class="contact-buttons">
+        <a href="https://wa.me/1234567890" class="contact-btn" target="_blank">
+            <span style="font-size:1.5rem;">📱</span> WhatsApp: +1 (234) 567-890
+        </a>
+        <a href="tel:+1234567890" class="contact-btn">
+            <span style="font-size:1.5rem;">☎️</span> Call Us: +1 (234) 567-890
+        </a>
+        <a href="https://instagram.com/elitesuits" class="contact-btn" target="_blank">
+            <span style="font-size:1.5rem;">📸</span> Instagram: @elitesuits
+        </a>
+    </div>
+    
+    <div class="social-icons">
+        <a href="https://facebook.com" target="_blank">📘</a>
+        <a href="https://instagram.com" target="_blank">📷</a>
+        <a href="https://twitter.com" target="_blank">🐦</a>
+        <a href="https://pinterest.com" target="_blank">📌</a>
+    </div>
+</div>
+
+<footer>
+    <p style="margin-bottom:20px;">© 2023 Elite Suits. All rights reserved.</p>
+    <p style="color:#ff7b00;">Premium Suit Rental & Sales</p>
+    <p style="margin-top:20px; color:#ccc;">123 Fashion Street, Style City | Open Mon-Sat 9AM-8PM</p>
+</footer>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.suits').forEach(s=>s.style.display="none");
+    
+    // Reset category buttons
+    document.querySelectorAll('.category-btn').forEach(btn=>btn.classList.remove('active'));
+    if(id === 'rental') {
+        document.querySelector('#rental .category-btn').classList.add('active');
+        document.getElementById('rw').style.display="grid";
+    }
+    if(id === 'sales') {
+        document.querySelector('#sales .category-btn').classList.add('active');
+        document.getElementById('sw').style.display="grid";
+    }
+}
+
+function showSuits(id){
+    document.querySelectorAll('.suits').forEach(s=>s.style.display="none");
+    document.getElementById(id).style.display="grid";
+    
+    // Update active category button
+    document.querySelectorAll('.category-btn').forEach(btn=>btn.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

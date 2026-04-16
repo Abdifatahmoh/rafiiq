@@ -1,0 +1,44 @@
+CREATE TABLE Laboratory (
+    Test_ID INT IDENTITY(1,1) PRIMARY KEY,
+    Test_Name NVARCHAR(100) NOT NULL,
+    Test_Category NVARCHAR(100),
+    Description NVARCHAR(200),
+    Cost DECIMAL(10,2),
+    Duration_Minutes INT,
+    Department_ID INT,
+    FOREIGN KEY (Department_ID) REFERENCES Departments(Dept_ID)
+);
+
+ALTER TABLE Patients DROP COLUMN Medical_History;
+
+ALTER TABLE Patients ADD Medical_History NVARCHAR(200);
+
+
+INSERT INTO Laboratory (Test_Name, Test_Category, Description, Cost, Duration_Minutes, Department_ID)
+VALUES
+('Blood Test', 'Cardiology', 'Routine blood analysis', 85.00, 30, 1),
+('MRI Scan', 'Neurology', 'Brain MRI scan', 450.00, 60, 2),
+('X-ray', 'Emergency', 'Chest X-ray', 120.00, 15, 4);
+
+
+UPDATE Patients
+SET Medical_History = 'Cardiology issue - Hypertension'
+WHERE F_Name = 'Hassan' AND L_Name = 'Ali';
+
+UPDATE Patients
+SET Medical_History = 'Neurological issue - MRI scheduled'
+WHERE F_Name = 'Amina' AND L_Name = 'Omar';
+
+UPDATE Patients
+SET Medical_History = 'Fracture - X-ray done'
+WHERE F_Name = 'Yusuf' AND L_Name = 'Abdi';
+
+
+SELECT COUNT(*) AS CardiologyPatients
+FROM Patients
+WHERE Medical_History LIKE '%Cardiology%';
+
+
+SELECT COUNT(*) AS SelectedBloodTypes
+FROM Patients
+WHERE B_Type IN ('B+','A+','O+');
