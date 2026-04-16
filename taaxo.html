@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Suit Center</title>
+    <style>
+        /* CSS gudaha file-ka */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #222;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 10px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        #cart-counter {
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        section {
+            padding: 30px;
+            text-align: center;
+            display: none; /* All sections hidden by default */
+        }
+        section.active {
+            display: block; /* Only active section is visible */
+        }
+        .product {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px;
+            display: inline-block;
+            text-align: center;
+        }
+        button {
+            padding: 8px 15px;
+            margin-top: 5px;
+            cursor: pointer;
+            background-color: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #666;
+        }
+        footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Elegant Suit Center</h1>
+        <nav>
+            <a onclick="showSection('home')">Home</a>
+            <a onclick="showSection('about')">About</a>
+            <a onclick="showSection('products')">Products</a>
+            <span id="cart-counter">Cart: 0</span>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <h2>Suit Rental & Sales – Project Tijaabo</h2>
+        <p>Website-kan waa project jaamacadeed oo muujinaya iibin & kirayn labadaba.</p>
+        <button onclick="alert('Rent suit demo')">Rent Suit</button>
+        <button onclick="alert('Buy suit demo')">Buy Suit</button>
+
+        <h3>Our Services</h3>
+        <ul>
+            <li>Suit Rental</li>
+            <li>Suit Sale</li>
+            <li>Shoes</li>
+            <li>Accessories</li>
+        </ul>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About This Project</h2>
+        <p>Website-kan waa project tijaabo ah oo lagu barto HTML, CSS, iyo JavaScript.</p>
+        <p>Ujeedadu waa in la muujiyo iibin iyo kirayn suud, kabo, iyo accessories.</p>
+        <p>Technologies: HTML, CSS, JavaScript</p>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <h2>Products Demo</h2>
+
+        <h3>Suit for Rent</h3>
+        <div class="product">
+            <img src="https://via.placeholder.com/150" alt="Suit Rent">
+            <p>Name: Classic Black Suit</p>
+            <p>Price: $10/day</p>
+            <button class="add-to-cart">Rent</button>
+        </div>
+
+        <h3>Suit for Sale</h3>
+        <div class="product">
+            <img src="https://via.placeholder.com/150" alt="Suit Sale">
+            <p>Name: Grey Formal Suit</p>
+            <p>Price: $150</p>
+            <button class="add-to-cart">Buy</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Elegant Suit Center</p>
+    </footer>
+
+    <script>
+        // JavaScript gudaha file-ka
+        let cartCount = 0;
+
+        function updateCart() {
+            cartCount++;
+            document.getElementById('cart-counter').textContent = `Cart: ${cartCount}`;
+        }
+
+        // Add event listeners to all add-to-cart buttons
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Item added to cart!');
+                updateCart();
+            });
+        });
+
+        // Navigation function
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
