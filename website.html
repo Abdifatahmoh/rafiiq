@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Suit Rental & Sales</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+body{
+    background:#f4f4f4;
+    color:#333;
+}
+nav{
+    background:#111;
+    padding:15px;
+    position:sticky;
+    top:0;
+}
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+}
+nav ul li{
+    margin:0 15px;
+}
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+nav ul li a:hover{
+    color:gold;
+}
+
+.page{
+    display:none;
+    padding:60px 20px;
+    text-align:center;
+}
+
+.active{
+    display:block;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+.btn{
+    padding:10px 20px;
+    background:#111;
+    color:white;
+    border:none;
+    margin:10px;
+    cursor:pointer;
+}
+.btn:hover{
+    background:gold;
+    color:black;
+}
+
+.suits{
+    display:none;
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.suit{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+.suit img{
+    width:100%;
+    border-radius:10px;
+}
+
+.home{
+    height:90vh;
+    background:url("https://images.unsplash.com/photo-1521335629791-ce4aec67dd47") center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+.home h1{
+    background:rgba(0,0,0,0.6);
+    padding:20px;
+    border-radius:10px;
+}
+
+.contact-box{
+    max-width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+.home img{
+    width:500px;
+    height:620px;
+    object-fit:cover;
+
+    
+    border-radius:50% / 35%;
+
+    
+    border:5px solid gold;
+    margin:20px 0;
+
+    box-shadow:0 12px 30px rgba(0,0,0,0.6);
+
+    transition:all 0.4s ease;
+}
+
+.home img:hover{
+    transform:scale(1.06);
+    box-shadow:0 18px 40px rgba(255,215,0,0.7);
+}
+
+
+
+ #home {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+
+
+#home .btn {
+    display: block;
+    width: 220px;
+    padding: 14px 0;
+    margin: 15px auto 0;
+    border-radius: 40px;
+    background: gold;
+    color: #111;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+#home .btn:hover {
+    background: white;
+    color: black;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(255,215,0,0.6);
+}
+
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a onclick="showPage('home')">Home</a></li>
+<li><a onclick="showPage('about')">About</a></li>
+<li><a onclick="showPage('rental')">Rental</a></li>
+<li><a onclick="showPage('sales')">Sales</a></li> 
+<li><a onclick="showPage('contact')">Contact</a></li>
+</ul>
+</nav>
+
+
+<div id="home" class="page active">
+        <h1>Welcome to Suit Rental & Sales</h1>
+   </div>
+        <div>
+        <img src="contactimg 2.jpg" alt="contactimg">
+    </div>
+<div>
+          <button class="btn" onclick="showPage('rental')">View Rental Suits</button>
+    <button class="btn" onclick="showPage('sales')">View Sales Suits</button>
+ </div>
+
+<div id="about" class="page">
+    <h2>About Us</h2>
+    <p>Waxaan bixinaa suits tayo sare leh oo loogu talagalay Wedding, Business iyo Casual.</p>
+</div>
+
+
+<div id="rental" class="page">
+    <h2>Rental Suits</h2>
+
+    <button class="btn" onclick="showSuits('rw')">Wedding</button>
+    <button class="btn" onclick="showSuits('rb')">Business</button>
+    <button class="btn" onclick="showSuits('rc')">Casual</button>
+
+    <div id="rw" class="suits">
+        <div class="suit"><img src="suit 1.jpg"><p>Wedding Rental 1</p></div>
+        <div class="suit"><img src="suit2.jpg"><p>Wedding Rental 2</p></div>
+        <div class="suit"><img src="suit 3.jpg"><p>Wedding Rental 3</p></div>
+    </div>
+
+    <div id="rb" class="suits">
+        <div class="suit"><img src="suit 4.jpg"><p>Business Rental 1</p></div>
+        <div class="suit"><img src="suit 5.jpg"><p>Business Rental 2</p></div>
+        <div class="suit"><img src="suit 6.jpg"><p>Business Rental 3</p></div>
+    </div>
+
+    <div id="rc" class="suits">
+        <div class="suit"><img src="casualsuit 1.jpg"><p>Casual Rental 1</p></div>
+        <div class="suit"><img src="casualsuit 2.jpg"><p>Casual Rental 2</p></div>
+        <div class="suit"><img src="casualsuit 3.jpg"><p>Casual Rental 3</p></div>
+    </div>
+</div>
+
+
+<div id="sales" class="page">
+    <h2>Sales Suits</h2>
+
+    <button class="btn" onclick="showSuits('sw')">Wedding</button>
+    <button class="btn" onclick="showSuits('sb')">Business</button>
+    <button class="btn" onclick="showSuits('sc')">Casual</button>
+
+    <div id="sw" class="suits">
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Wedding Sale 1</p></div>
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Wedding Sale 2</p></div>
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Wedding Sale 3</p></div>
+    </div>
+
+    <div id="sb" class="suits">
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Business Sale 1</p></div>
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Business Sale 2</p></div>
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Business Sale 3</p></div>
+    </div>
+
+    <div id="sc" class="suits">
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Casual Sale 1</p></div>
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Casual Sale 2</p></div>
+        <div class="suit"><img src="https://via.placeholder.com/300"><p>Casual Sale 3</p></div>
+    </div>
+</div>
+
+
+<div id="contact" class="page">
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Message"></textarea>
+        <button class="btn">Send</button>
+    </div>
+</div>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function showSuits(id){
+    document.querySelectorAll('.suits').forEach(s=>s.style.display="none");
+    document.getElementById(id).style.display="grid";
+}
+</script>
+
+</body>
+</html>
